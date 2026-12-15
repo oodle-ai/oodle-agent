@@ -1,7 +1,32 @@
 apiVersion: v2
 appVersion: 1.0.5
-description: Helm chart for deploying the Oodle Agent that connects to Oodle Gateway
-  for reverse proxy capabilities.
+description: A lightweight agent that connects your infrastructure to Oodle over secure WebSocket tunnels. Oodle is observability built for agents.
 name: oodle-agent
 type: application
-version: 0.1.5
+version: 0.1.6
+home: https://github.com/oodle-ai/oodle-agent
+sources:
+  - https://github.com/oodle-ai/oodle-agent
+icon: https://www.oodle.ai/img/logo_square.png
+maintainers:
+  - name: Oodle AI
+    email: support@oodle.ai
+    url: https://oodle.ai
+keywords:
+  - oodle
+  - observability
+  - agent
+  - kubernetes
+  - websocket
+  - reverse-proxy
+  - mtls
+annotations:
+  artifacthub.io/category: monitoring-logging
+  artifacthub.io/license: AGPL-3.0
+  artifacthub.io/links: |
+    - name: Oodle
+      url: https://oodle.ai
+    - name: Agent docs
+      url: https://docs.oodle.ai/agents/
+    - name: support
+      url: https://github.com/oodle-ai/oodle-agent/issues
