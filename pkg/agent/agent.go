@@ -118,9 +118,9 @@ type Config struct {
 	// CACertFile is the path to the CA certificate
 	// for verifying the gateway's TLS certificate.
 	CACertFile string
-	// PinnedCACertFile is the path to the pinned
-	// Amazon CA certificate. If set, the agent will
-	// only trust this CA for gateway connections.
+	// PinnedCACertFile is the path to a file with one
+	// or more CA certificates. The agent trusts only
+	// these CAs for gateway connections.
 	PinnedCACertFile string
 	// GatewayURLs are the WebSocket URLs for the
 	// gateway servers (typically 2 for HA).
@@ -801,9 +801,9 @@ func (a *Agent) buildTLSConfig() (
 
 	// Load pinned CA for gateway TLS certificate
 	// verification. This is required -- the agent
-	// must only trust the specific CA that signs the
-	// gateway's TLS certificate (e.g. Amazon Root
-	// CA), not the full system CA bundle.
+	// must only trust the CAs that can sign the
+	// gateway's TLS certificate, not the full system
+	// CA bundle.
 	if a.config.PinnedCACertFile == "" {
 		return nil, fmt.Errorf(
 			"pinned CA cert file is required " +

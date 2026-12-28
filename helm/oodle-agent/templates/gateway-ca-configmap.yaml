@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-gateway-ca
+  labels:
+    app.kubernetes.io/name: oodle-agent
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  gateway-ca.pem: |
+    {{- .Files.Get "files/gateway-ca.pem" | nindent 4 }}

@@ -50,12 +50,12 @@ spec:
               value: "/etc/oodle/policy.yaml"
             {{- end }}
             - name: OODLE_PINNED_CA_CERT_FILE
-              value: "/etc/oodle/amazon-ca/amazon-root-ca-1.pem"
+              value: "/etc/oodle/gateway-ca/gateway-ca.pem"
           volumeMounts:
             - name: cert-tmp
               mountPath: /tmp/oodle-certs
-            - name: amazon-ca
-              mountPath: /etc/oodle/amazon-ca
+            - name: gateway-ca
+              mountPath: /etc/oodle/gateway-ca
               readOnly: true
             {{- if .Values.policy.enable_access_restrictions }}
             - name: policy
@@ -78,9 +78,9 @@ spec:
           emptyDir:
             medium: Memory
             sizeLimit: 1Mi
-        - name: amazon-ca
+        - name: gateway-ca
           configMap:
-            name: {{ .Release.Name }}-amazon-ca
+            name: {{ .Release.Name }}-gateway-ca
         {{- if .Values.policy.enable_access_restrictions }}
         - name: policy
           configMap:
