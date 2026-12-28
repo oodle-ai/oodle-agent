@@ -45,7 +45,7 @@ application-level certificate verification.
 ## Key Mitigations (Summary)
 
 - **Application-level cert verification** with
-  certificate pinning to Amazon CA
+  certificate pinning to a short CA list
 - **Argon2id hashing** for any secrets
 - **Timestamp validation + request ID dedup** for
   replay prevention
@@ -87,14 +87,14 @@ application-level certificate verification.
 | **T2.4** | CSR injection | CSR validated by gateway CA; |
 |     | (malicious cert request) | only ECDSA P-256+ accepted. |
 | **T2.5** | MITM during initial | TLS 1.2+ enforced; certificate |
-|     | registration | pinning to Amazon CA. |
+|     | registration | pinning to a short CA list. |
 
 ### 3. Connection Threats (T3.1–T3.5)
 
 | ID | Threat | Mitigation |
 |----|--------|------------|
 | **T3.1** | MITM on WSS tunnel | TLS (terminated at LB); |
-|     | (decrypt/modify traffic) | cert pinning to Amazon CA. |
+|     | (decrypt/modify traffic) | pinning to a short CA list. |
 | **T3.2** | Certificate theft/cloning | Long-lived certs (10yr); |
 |     | (exfiltrated cert reuse) | revocation flag in DDB. |
 | **T3.3** | Expired certificate | Agent checks expiry before |
@@ -129,8 +129,10 @@ application-level certificate verification.
 
 - Agent and gateway mutually authenticate via TLS.
 - Client certificates issued by Oodle PKI.
-- Agent pins the gateway's TLS CA to Amazon Root CA,
-  preventing MITM via rogue CAs.
+- Agent trusts only the CAs in `files/gateway-ca.pem`
+  of the Helm chart for the gateway: Amazon and the CAs
+  that Cloudflare can use. This prevents MITM via other
+  rogue CAs.
 
 ### Argon2id Hashing for Tokens
 

@@ -93,7 +93,7 @@ variables:
 | --tls-cert-file | OODLE_TLS_CERT_FILE | Client TLS cert (mTLS) |
 | --tls-key-file | OODLE_TLS_KEY_FILE | Client TLS private key (mTLS) |
 | --ca-cert-file | OODLE_CA_CERT_FILE | CA cert for gateway verification |
-| --pinned-ca-cert-file | OODLE_PINNED_CA_CERT_FILE | Pinned Amazon CA cert |
+| --pinned-ca-cert-file | OODLE_PINNED_CA_CERT_FILE | File with the CAs to trust for the gateway |
 | --policy-file | OODLE_POLICY_FILE | YAML policy file |
 | --kubeconfig | KUBECONFIG | Path to kubeconfig (optional) |
 | --reconnect-interval | - | Reconnect interval (default: 5s) |

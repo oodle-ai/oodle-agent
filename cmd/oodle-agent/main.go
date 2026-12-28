@@ -105,7 +105,8 @@ func main() {
 	pinnedCACertFile := flag.String(
 		"pinned-ca-cert-file",
 		envOr("OODLE_PINNED_CA_CERT_FILE", ""),
-		"Path to pinned Amazon CA certificate",
+		"Path to a file with the only CAs to trust "+
+			"for the gateway",
 	)
 
 	// Policy flag.
